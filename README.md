@@ -50,7 +50,7 @@ O layout `(inbox)/layout.tsx` é um Server Component assíncrono que faz o prefe
 
 ### Composição de componentes
 
-Separação clara entre componentes presentacionais (recebem dados via props) e containers (encapsulam hooks de React Query). Hooks customizados (`useConversations`, `useMessages`, `useSendMessage`, `useAiSuggest`) isolam a lógica de fetching das views, facilitando testes e reuso.
+Separação clara entre componentes presentacionais (recebem dados via props) e containers (encapsulam hooks de React Query). Hooks customizados (`useConversations`, `useMessages`, `useSendMessage`, `useSuggestReply`) isolam a lógica de fetching das views, facilitando testes e reuso.
 
 A UI é construída sobre [shadcn/ui](https://ui.shadcn.com/) (que por sua vez usa Radix UI e Tailwind CSS), garantindo acessibilidade (roles, aria-labels, aria-busy, `<time>` com `dateTime`) sem abrir mão de customização visual.
 
@@ -87,13 +87,13 @@ components/
   chat/
     chat-panel.tsx
     message-bubble.tsx
-    message-input.tsx
+    message-composer.tsx
 
 hooks/
   use-conversations.ts
   use-messages.ts
   use-send-message.ts
-  use-ai-suggest.ts
+  use-suggest-reply.ts
 
 lib/
   api.ts                 # Cliente ky + tipos
