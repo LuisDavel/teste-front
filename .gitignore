@@ -34,3 +34,4 @@ _interviewer/
 
 # vector store / tooling artifacts
 .chroma/
+.claude/worktrees/
