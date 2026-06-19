@@ -2,7 +2,7 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getConversations } from "@/lib/api";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
-import { ConversationListPanel } from "@/components/inbox/conversation-list-panel";
+import { InboxShell } from "@/components/inbox/inbox-shell";
 
 export default async function InboxLayout({ children }: { children: React.ReactNode }) {
   const queryClient = getQueryClient();
@@ -13,10 +13,7 @@ export default async function InboxLayout({ children }: { children: React.ReactN
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className="grid h-dvh grid-cols-1 md:grid-cols-[20rem_1fr]">
-        <ConversationListPanel />
-        <section className="hidden h-full min-w-0 md:block">{children}</section>
-      </div>
+      <InboxShell>{children}</InboxShell>
     </HydrationBoundary>
   );
 }
