@@ -32,7 +32,7 @@ export function MessageList({ messages }: { messages: Message[] }) {
   }
 
   return (
-    <ScrollArea className="flex-1">
+    <ScrollArea className="min-h-0 flex-1">
       <div className="flex flex-col gap-2 p-4">
         {groupByDay(messages).map((group) => (
           <section key={group.day} className="flex flex-col gap-2">

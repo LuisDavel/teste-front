@@ -26,7 +26,7 @@ export function ConversationListPanel() {
         <ConversationSearch value={query} onChange={setQuery} />
       </header>
 
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         {isPending && (
           <div className="space-y-3 p-3">
             {Array.from({ length: 6 }).map((_, i) => (
