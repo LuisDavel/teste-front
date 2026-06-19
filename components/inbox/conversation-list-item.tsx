@@ -14,7 +14,7 @@ export function ConversationListItem({ conversation, active }: { conversation: C
     <li>
       <Link
         href={`/conversations/${conversation.id}`}
-        aria-current={active ? "true" : undefined}
+        aria-current={active ? "page" : undefined}
         className={cn(
           "flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-muted",
           active && "bg-muted",

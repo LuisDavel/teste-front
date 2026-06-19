@@ -60,7 +60,7 @@ Usa **ky** no lugar de axios: menor bundle, baseado em `fetch` nativo, e API bas
 
 ### Next.js
 
-Projeto criado com Next.js 15 (App Router).
+Projeto criado com Next.js 16 (App Router).
 
 ---
 

@@ -15,7 +15,7 @@ export function useSendMessage(conversationId: string) {
     onMutate: async (text) => {
       await queryClient.cancelQueries({ queryKey: key });
       const previous = queryClient.getQueryData<Message[]>(key);
-      const optimistic = buildOptimisticMessage(text, `${previous?.length ?? 0}-${text.length}`);
+      const optimistic = buildOptimisticMessage(text, crypto.randomUUID());
       queryClient.setQueryData<Message[]>(key, (old = []) => [...old, optimistic]);
       return { previous };
     },

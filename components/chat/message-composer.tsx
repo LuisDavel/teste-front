@@ -14,8 +14,8 @@ export function MessageComposer({ conversationId }: { conversationId: string }) 
   function submit() {
     const trimmed = text.trim();
     if (!trimmed || isPending) return;
-    mutate(trimmed);
     setText("");
+    mutate(trimmed, { onError: () => setText((cur) => cur || trimmed) });
   }
 
   return (
@@ -35,6 +35,7 @@ export function MessageComposer({ conversationId }: { conversationId: string }) 
         </label>
         <Textarea
           id="composer"
+          autoFocus
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {

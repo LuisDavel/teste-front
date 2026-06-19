@@ -41,7 +41,7 @@ export function ConversationListPanel() {
           </div>
         )}
 
-        {isError && (
+        {isError && !data && (
           <div className="space-y-2 p-6 text-center text-sm text-destructive">
             <p>Não foi possível carregar as conversas.</p>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
