@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./message-list";
+import { MessageComposer } from "./message-composer";
 
 export function ChatPanel({ id }: { id: string }) {
   const conversations = useConversations();
@@ -38,6 +39,7 @@ export function ChatPanel({ id }: { id: string }) {
       )}
 
       {data && <MessageList messages={data} />}
+      {data && <MessageComposer conversationId={id} />}
     </div>
   );
 }
